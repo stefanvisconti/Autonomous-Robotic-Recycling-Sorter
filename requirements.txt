@@ -1,0 +1,20 @@
+# Core numerical / CV dependencies — required for all modules, and are the
+# only dependencies needed to run planning/*, placement/*, and the
+# coordinate-mapping and edge-detection paths of perception/*.
+# (planning/ik_neural_net.py's small feedforward IK model is implemented in
+# plain NumPy specifically to avoid a scikit-learn/pandas dependency here.)
+numpy>=1.24
+scipy>=1.10
+opencv-contrib-python>=4.8   # includes the cv2.aruco module
+Pillow>=10.0                 # animated GIF export in simulation/sim_robot.py
+matplotlib>=3.7              # 3D GIF visualization in simulation/renderer_3d.py
+
+# Deep-learning dependencies — required for the classification, depth
+# (accessibility ranking), and pose-estimation stages of perception/*.
+torch>=2.0
+torchvision>=0.15
+timm>=0.9                    # MiDaS backbone dependency
+ultralytics>=8.0             # YOLO object + grasp-keypoint detection
+
+# Testing
+pytest>=7.4
